@@ -1,0 +1,524 @@
+html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>♦⪼ᛕ𝙖𝕤ԩ𝙞⪻♦333 - MADE BY KÅSHÏ</title>
+♦⪼ᛕ𝙖𝕤ԩ𝙞⪻♦333
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #b000ff;
+            --primary-glow: #b000ff;
+            --secondary: #6a00ff;
+            --accent: #00f3ff;
+            --bg-deep: #030005;
+            --card-bg: rgba(20, 20, 30, 0.4);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --glass-blur: blur(12px);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --danger: #ff0040;
+        }
+
+        * {
+            box-sizing: border-box;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.25;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #030005 90%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInPage 1s ease-out forwards;
+        }
+
+        @keyframes fadeInPage {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADER --- */
+        .header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+            background: linear-gradient(180deg, #fff, #b000ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(176, 0, 255, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        .brand-subtitle {
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            font-weight: 600;
+            text-shadow: 0 0 10px var(--accent);
+            animation: flicker 3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 10px var(--accent); }
+            20%, 24%, 55% { opacity: 0.4; text-shadow: none; }
+        }
+
+        /* --- SEARCH BAR --- */
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 18px 60px 18px 25px;
+            background: rgba(10, 10, 15, 0.7);
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(176, 0, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.25);
+            transform: scale(1.02);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .search-input:focus + .search-icon {
+            color: var(--accent);
+        }
+
+        /* --- GRID SYSTEM --- */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* --- CARD DESIGN --- */
+        .card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+            padding: 15px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .card-title {
+            color: rgba(255,255,255,0.9);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            transition: 0.3s;
+        }
+
+        /* Card Hover Effects */
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(30, 30, 50, 0.6);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(176, 0, 255, 0.25), inset 0 0 10px rgba(176, 0, 255, 0.1);
+        }
+
+        .card:hover .card-title {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Glow line animation on hover */
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .card:hover::after {
+            width: 100%;
+        }
+
+        /* --- ADMIN BUTTON --- */
+        .admin-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(176, 0, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .admin-fab:hover {
+            transform: rotate(90deg) scale(1.1);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 30px var(--accent);
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            visibility: hidden;
+            min-width: 280px;
+            background: rgba(10, 10, 15, 0.95);
+            border: 1px solid var(--accent);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 9999;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-family: 'Orbitron';
+            font-size: 14px;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 60px;
+        }
+
+        /* --- ADMIN MODAL (Kept Functional) --- */
+        #admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            flex-direction: column;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .admin-content {
+            background: rgba(20, 20, 30, 0.6);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            box-shadow: 0 0 40px rgba(176,0,255,0.2);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .admin-title {
+            font-family: 'Orbitron';
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 10px 20px;
+            font-family: 'Orbitron';
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+        .btn:hover { background: var(--primary); box-shadow: 0 0 15px var(--primary); }
+        
+        .btn-danger { border-color: var(--danger); color: var(--danger); }
+        .btn-danger:hover { background: var(--danger); color: white; box-shadow: 0 0 15px var(--danger); }
+
+        .admin-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #444;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-family: 'Rajdhani';
+        }
+        .admin-input:focus { border-color: var(--accent); }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+        }
+        .list-item:hover { background: rgba(255,255,255,0.02); }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-bottom: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .brand-title { font-size: 2.2rem; }
+            .brand-subtitle { font-size: 0.75rem; letter-spacing: 4px; }
+            .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .card { height: 100px; }
+            .card-title { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Backgrounds -->
+    <canvas id="matrix-canvas"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Notification -->
+    <div id="toast">NOTIFICATION</div>
+
+    <!-- Admin Panel Button -->
+    <div class="admin-fab" onclick="openAdminAuth()">
+        <i class="fas fa-shield-alt"></i>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2 class="admin-title">ADMIN CONTROL</h2>
+                <button class="btn btn-danger" onclick="closeAdmin()">CLOSE</button>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <input type="text" id="toolName" class="admin-input" placeholder="Tool Name">
+                <input type="text" id="toolUrl" class="admin-input" placeholder="Tool URL (https://...)">
+                <button class="btn" onclick="addTool()" style="width: 100%; margin-top: 10px;">ADD TO DATABASE</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; border-bottom:1px solid #333; padding-bottom:10px;">
+                <span style="color:#aaa; font-family:'Orbitron'; font-size:12px;">DATABASE MANAGER</span>
+                <button onclick="resetToDefault()" style="background:none; border:none; color:orange; cursor:pointer; font-size:10px; letter-spacing:1px; font-family:'Orbitron'">[ FACTORY RESET ]</button>
+            </div>
+            
+            <div id="admin-list" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1 class="brand-title">UNKNOWN MODZ</h1>
+            <div class="brand-subtitle">ULTRA VIOLET VIP ACCESS</div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchBar" class="search-input" onkeyup="searchTools()" placeholder="SEARCH DATABASE...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div id="links-grid" class="tools-grid">
+            <!-- Tools will be injected here via JS -->
+        </div>
+
+        <div class="footer">
+            CREATED BY YOUR ♦⪼ᛕ𝙖𝕤ԩ𝙞⪻♦333
+        </div>
+    </div>
+
+    <script>
+        /* --- CONFIGURATION --- */
+        const ADMIN_PASSWORD = "KASHI"; // Admin Panel Password
+
+        /* --- DATABASE (ALL LINKS PRESERVED) --- */
+        const defaultTools = [
+            { name: "ALL AI WEBSITES", url: "https://bestfreeaiwebsites.com/" },
+            { name: "PLAY STORE MOD APK", url: "https://www.mediafire.com/file/8xffaud4jb8fw0x/Play_Store.apk/file" },
+            { name: "PREMIUM APPS", url: "https://adescargar.online/" },
+            { name: "+44 FAKE NUMBER", url: "https://drive.google.com/file/d/0IK202620IKIKzjoZNVedu9-rkUNCIvgAfZnlepS4HtA9/view?usp=drivesdk" },
+            { name: "WHATSAPP HACK (NUM)", url: "https://drive.google.com/file/d/0IK202620IKIKLSa4C0IK202620IKIKKuHeUKlwnLVqmhF7pPjiEGcmpq/view?usp=drivesdk" },
+            { name: "HACK APP DATA PRO", url: "https://www.mediafire.com/file/qf60ywzm3pabtk0/Hack_App_Data_Pro_v0IK202620IKIK.9.2_APKals.com.apk/file?dkey=dqi8i8pvi42&r=684" },
+            { name: "ABHEE BHAI ", url: "https://www.mediafire.com/file/vupuacmnvi7an5j/AbheeBhaiMods786.apk/file" },
+            { name: "OLD HACKER ", url: "https://www.mediafire.com/file/5slgintd2o83g53/OLD-X-IK__V30IK202620IKIK.apk/file" },
+            { name: "AHXAN X GORAYA TOOL", url: "https://www.mediafire.com/file/0IK202620IKIKgffbb8iogh4yzu/AHXAN+X+GORAYA+.apk/file" },
+            { name: "AI  2.0", url: "https://www.mediafire.com/file/kjqfjqc5886hg88/AI_Toolkit_2.0.apk/file" },
+            { name: "AHMED ", url: "https://www.mediafire.com/file/s6jogmgrzj9pyro/Ahmad_Toolkit_3.44.0.0IK202620IKIK.apk/file" },
+            { name: "CUTE HACKER ", url: "https://www.mediafire.com/folder/eupa0IK202620IKIKvot7qbsg/Cute.Hacker.Toolkit" },
+            { name: "DARK DB", url: "https://www.mediafire.com/file/30n4xhnlr449bhu/dark_DB.apk/file" },
+            { name: "SHAIKH ", url: "https://www.mediafire.com/file/737hipoq4avjb87/SHAIKH_TOOL_KIT.apk/file" },
+            { name: "PROFESSOR ", url: "https://www.mediafire.com/file/xvnj43qp3vjouj8/ELITE+HUB.apk/file" },
+            { name: "BADSHAH ", url: "https://www.mediafire.com/file/uytrh0IK202620IKIKguzreed23/Badshah_DB_3.38.3.4.apk/file" },
+            { name: "PAID ", url: "https://www.mediafire.com/file/3r9ygrvagzrlqdp/" },
+            { name: "HUZAIFA RDX ", url: "https://www.mediafire.com/file/7j4w50IK202620IKIKz0qw4qhz7/Huzaifa_RDX_Toolkit.apk/file" },
+            { name: "CYBER SHADOW TOOL", url: "https://www.mediafire.com/file/94d0IK202620IKIKir6846eluen/CyberShadowPK.apk/file" },
+            { name: "HACK STORE ", url: "https://www.mediafire.com/file/fgh8xqn0vyq0IK202620IKIKwgy/Hack_Store.apk/file" },
+            { name: "ZERO POINT ", url: "https://www.mediafire.com/file/u077jeq2rfe66n7/ZERO_POINT.apk/file" },
+            { name: "SONIA ", url: "https://www.mediafire.com/file/txummc8n0jxtgke/Sonia_Tool_9.8.apk/file" },
+            { name: "PROFESSOR ZAMIN TOOL", url: "https://www.mediafire.com/file/ccz7mouxv53f9c8/" },
+            { name: "SPIDER MAN ", url: "https://www.mediafire.com/file/ok5zopylj8w4r40/SPIDERMAN-.apk/file" },
+            { name: "CHOUDHARY ", url: "https://www.mediafire.com/file/zkzzhfw373x68j9/Choudhary_Toolkit.apk/file" },
+            { name: "MR ALONE ", url: "https://www.mediafire.com/file/0IK202620IKIK97w9g667ik87wv/app3593828-as7o0h_%25280IK202620IKIK%2529.apk/file" },
+            { name: "JUTT X BRAND TOOL", url: "https://www.mediafire.com/file/7djnp6tn8u60IK202620IKIKu0q/JUTTXBRAND..apk/file" },
+            { name: "SHAHEER ", url: "https://www.mediafire.com/file/f4s8mhqdpzhq9b0IK202620IKIK/Shaheer_Toolkit.apk/file" },
+            { name: "FAUJI ", url: "https://www.mediafire.com/file/0iyahajq06ei4zd/Fauji_Toolkit.apk/file" },
+            { name: " WEBSITE", url: "https://exz.pages.dev/" },
+            { name: " WEBSITE 2", url: "https://faizankhichi.me" },
+            { name: "RED X VIP ", url: "https://www.mediafire.com/file/73kgs5ly84n5m6x/RED-X_TOOLS_V0IK202620IKIK.apk/file" },
+            { name: "LOARD HACKER TOOL", url: "https://www.mediafire.com/file/ogfdresozxgip3b/Loard_Hackers_Tool_%25F0%259F%2592%2580_0IK202620IKIK.0.apk/file" },
+            { name: "HAKER  6.0", url: "https://www.mediafire.com/file/68envhy0IK202620IKIKa5qbtu0IK202620IKIK/H4K3R_TOOLS_6.0.apk/file" },
+            { name: "MR ADEEL ", url: "https://www.mediafire.com/file/oytef7cx0IK202620IKIKp0IK202620IKIKyxum/Mr.Adeel.apk/file" },
+            { name: "TD ", url: "https://www.mediafire.com/file/44n7gwbgquhxxqr/TD_Tools_0IK202620IKIK.8.apk/file" },
+            { name: "ZOBI TECH", url: "https://www.mediafire.com/file/w730IK202620IKIKfrmmayi9vcm/Zobi_Tech_9.8.apk/file" },
+            { name: "DARK ", url: "https://www.mediafire.com/file/4l0IK202620IKIKyml9o9pa4686/DARK_.apk/file" },
+            { name: "HOME WORK AI", url: "https://thehomework.ai/home" },
+            { name: "TIME PASS", url: "https://memory.toys/" },
+            { name: "CALL CDR", url: "https://xmod.top/site/SMTCdr2025.html" },
+            { name: "ZOOM PICTURE", url: "https://zoomquilt.org" },
+            { name: "MIND HACKING", url: "https://strobe.cool/" },
+            { name: "ALL TV CHANNEL", url: "https://tv.garden/" },
+            { name: "VOICE CHANGER", url: "https://studio.themetavoice.xyz/" },
+            { name: "MAKE OWN SONG", url: "https://suno.com/" },
+            { name: "TIKTOK DOWNLOADER", url: "https://tiktokio.io/" },
+            { name: "YOUTUBE D 
